@@ -419,7 +419,7 @@ const punkt=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCT
 // true, wenn der Klick der Figur oder einer Dose galt
 self.stups=e=>{
   const {x,y}=punkt(e),drin=el=>{const q=el.getBoundingClientRect();return e.clientX>=q.left&&e.clientX<=q.right&&e.clientY>=q.top&&e.clientY<=q.bottom};
-  if(drin(document.getElementById('dosen'))&&!(x>455&&y>345)){
+  if(drin(document.getElementById('dosen'))&&!(x>455&&x<748&&y>345)){
     const d=[...dosen].findIndex(o=>!o.classList.contains('um')&&drin(o));if(d<0)return true;
     dosen[d].classList.add('um');setTimeout(()=>dosen[d].classList.remove('um'),1100);um++;
     if(um%10===0){ruhe();p.classList.add('dreh');info.textContent='Zu viel Koffein!';erfolg('dosen');clearTimeout(t2);t2=setTimeout(()=>p.classList.remove('dreh'),6000)}
