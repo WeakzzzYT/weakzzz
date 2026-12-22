@@ -43,6 +43,14 @@ h1 i:nth-of-type(2){--y:-.17em;--r:9deg;--s:.82;animation-delay:-.6s}
 h1 i:nth-of-type(3){--y:-.32em;--r:15deg;--s:.68;animation-delay:-1.2s}
 @keyframes zz{0%,100%{transform:translateY(var(--y)) rotate(var(--r)) scale(var(--s))}50%{transform:translateY(calc(var(--y) - .06em)) rotate(calc(var(--r) + 3deg)) scale(var(--s))}}
 @media (prefers-reduced-motion:reduce){h1 i{transform:translateY(var(--y)) rotate(var(--r)) scale(var(--s))}}
+#schnee,.deko-fest{display:none}.fest .deko-fest{display:block}
+.fest #schnee{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hero>:not(#schnee){position:relative}
+#schnee i{position:absolute;top:-14px;border-radius:50%;background:#f1f2ff;animation:fall linear infinite;will-change:transform}
+@keyframes fall{0%{transform:translate(0,0)}25%{transform:translate(var(--w),27vh)}50%{transform:translate(0,54vh)}75%{transform:translate(calc(var(--w)*-1),81vh)}100%{transform:translate(0,108vh)}}
+#kette g{animation:blink 2.4s ease-in-out infinite}#kette g:nth-of-type(2){animation-delay:-.6s}#kette g:nth-of-type(3){animation-delay:-1.2s}#kette g:nth-of-type(4){animation-delay:-1.8s}
+@keyframes blink{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.fest #schnee{display:none}}
 #live{margin-right:auto;display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600}
 #live[hidden]{display:none}
 #live::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--c,#8f97ff)}
@@ -98,6 +106,7 @@ h1 i:nth-of-type(3){--y:-.32em;--r:15deg;--s:.68;animation-delay:-1.2s}
 .werte dd{margin:0;font:800 24px/1.2 Unbounded,sans-serif;font-variant-numeric:tabular-nums}
 </style>
 <section class="hero">
+  <div id="schnee" aria-hidden="true"></div>
   <nav class="in" aria-label="Seite"><span id="live" role="status" hidden></span><a href="#links">Links</a><a href="#aim">Aim-Trainer</a><a class="breit" href="#spiele">Spiele</a><a href="#erfolge">Erfolge</a><a href="#setup">Setup</a></nav>
   <h1 aria-label="weakzzz">weak<i>z</i><i>z</i><i>z</i></h1>
   <button id="play" data-s="start" aria-label="Reaktionstest: starten, warten, bei Rot klicken">
@@ -123,12 +132,14 @@ h1 i:nth-of-type(3){--y:-.32em;--r:15deg;--s:.68;animation-delay:-1.2s}
     </g>
     <text id="t1" x="600" y="202" font-size="31" fill="#f1f2ff">Reaktionstest</text>
     <text id="t2" x="600" y="238" font-size="21" fill="#f1f2ff">Klick zum Starten</text>
+    <g class="deko-fest"><path fill="#f1f2ff" d="M406 143C410 124 436 118 462 124 494 114 530 126 566 122 606 112 640 126 676 121 712 114 744 124 762 122 782 121 794 130 794 143 782 151 770 142 752 145 730 154 712 143 690 144 660 150 640 142 610 144 572 154 548 142 520 145 492 151 474 143 450 145 432 152 418 150 406 143Z"/><path fill="#f1f2ff" d="M98 172C100 156 128 150 160 152 200 142 240 150 290 142 330 136 380 132 404 142 408 154 396 158 380 154 350 162 326 154 292 162 262 168 240 160 206 167 170 176 150 166 124 174 108 180 98 178 98 172ZM1102 172C1100 156 1072 150 1040 152 1000 142 960 150 910 142 870 136 820 132 796 142 792 154 804 158 820 154 850 162 874 154 908 162 938 168 960 160 994 167 1030 176 1050 166 1076 174 1092 180 1102 178 1102 172Z"/></g>
     <!-- Tisch -->
     <path fill="url(#d)" d="M-2000 478H3200V540H-2000z"/><path fill="#0a0748" d="M-2000 540H3200V640H-2000z"/>
     <path fill="#2a21a8" d="M-2000 540H3200V549H-2000z"/>
+    <g class="deko-fest" id="kette"></g>
     <!-- PC -->
     <path fill="#2f27b8" d="M1112 504h150l40 10H1130z"/>
-    <rect x="1112" y="262" width="136" height="242" rx="8" fill="#070540"/><rect x="1122" y="272" width="98" height="222" rx="4" fill="#1b16a8"/>
+    <rect x="1112" y="262" width="136" height="242" rx="8" fill="#070540"/><path class="deko-fest" fill="#f1f2ff" d="M1108 269C1110 250 1136 246 1158 250 1184 242 1212 248 1228 250 1246 250 1254 258 1252 270 1240 280 1226 270 1208 273 1186 282 1170 270 1148 274 1130 281 1114 278 1108 269Z"/><rect x="1122" y="272" width="98" height="222" rx="4" fill="#1b16a8"/>
     <g fill="none" stroke="#8f97ff" stroke-width="6"><circle cx="1171" cy="312" r="27"/><circle cx="1171" cy="383" r="27"/><circle cx="1171" cy="454" r="27"/></g>
     <g fill="#ff5b4d"><circle cx="1171" cy="312" r="8"/><circle cx="1171" cy="383" r="8"/><circle cx="1171" cy="454" r="8"/></g>
     <!-- Dosen -->
@@ -343,6 +354,10 @@ const $=i=>document.getElementById(i),K='weakzzz-erfolge',hat=new Set(),reihe=[]
 try{for(const k of JSON.parse(localStorage.getItem(K)||'[]'))if(k in E)hat.add(k)}catch{}
 // Weihnachtssachen sind vom 1. Dezember bis 6. Januar für alle frei
 const tag=new Date(),FEST=tag.getMonth()===11||(tag.getMonth()===0&&tag.getDate()<7);
+if(FEST){document.documentElement.classList.add('fest');const zf=(a,b)=>a+Math.random()*(b-a);
+  $('schnee').innerHTML=Array.from({length:innerWidth<600?36:80},()=>{const g=zf(3,9),t=zf(9,20);return `<i style="left:${zf(-1,100).toFixed(1)}%;width:${g.toFixed(1)}px;height:${g.toFixed(1)}px;opacity:${zf(.35,.9).toFixed(2)};--w:${zf(-34,34).toFixed(0)}px;animation-duration:${t.toFixed(1)}s;animation-delay:-${zf(0,t).toFixed(1)}s"></i>`}).join('');
+  let weg='M-600 549';const birne=[[],[],[],[]];for(let x=-600,n=0;x<1800;x+=120){weg+='q60 44 120 0';for(const p of [.17,.5,.83])birne[n++%4].push([x+120*p,549+88*p*(1-p)+9])}
+  $('kette').innerHTML=`<path fill="none" stroke="#2a21a8" stroke-width="4" d="${weg}"/>`+['#ff5b4d','#ffd166','#5ff0a8','#8f97ff'].map((c,i)=>`<g fill="${c}">${birne[i].map(([x,y])=>`<circle cx="${x}" cy="${y.toFixed(0)}" r="17" opacity=".22"/><circle cx="${x}" cy="${y.toFixed(0)}" r="8"/>`).join('')}</g>`).join('')}
 const an=new Set();let frei=false;const offen=k=>frei||(FEST&&O[k][5])||hat.size>=O[k][1];
 try{for(const k of JSON.parse(localStorage.getItem('weakzzz-outfit')||'[]'))if(k in O&&offen(k))an.add(k)}catch{}
 const kopie=$('figur').cloneNode(true);kopie.querySelector('#muetze').remove();kopie.removeAttribute('id');kopie.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));$('spiegel').append(kopie);
