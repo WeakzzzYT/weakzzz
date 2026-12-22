@@ -31,11 +31,12 @@ a{color:inherit}
 <body>
 
 <style>
-.hero{position:relative;overflow:clip;background:radial-gradient(ellipse 60% 55% at 50% 72%,#4a43f0,transparent),var(--bg)}
+.hero{position:relative;overflow:clip;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse 60% 55% at 50% 72%,#4a43f0,transparent),var(--bg)}
+nav.in,.werte .in{width:100%}nav.in{margin-block:0}
 nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 24px;padding-block:14px;font-weight:600}
 nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 nav a:hover{text-decoration:underline;text-underline-offset:5px}
-h1{font-size:clamp(46px,12.2vw,164px);letter-spacing:-.045em;text-align:center;padding-top:clamp(34px,5vw,56px);white-space:nowrap;font-weight:900}
+h1{font-size:clamp(46px,12.2vw,164px);letter-spacing:-.045em;text-align:center;margin-block:auto;padding-top:clamp(34px,5vw,56px);white-space:nowrap;font-weight:900}
 h1 i{font-style:normal;display:inline-block;animation:zz 5s ease-in-out infinite}
 h1 i:nth-of-type(1){--y:-.05em;--r:4deg;--s:.94}
 h1 i:nth-of-type(2){--y:-.17em;--r:9deg;--s:.82;animation-delay:-.6s}
@@ -49,7 +50,8 @@ h1 i:nth-of-type(3){--y:-.32em;--r:15deg;--s:.68;animation-delay:-1.2s}
 @media(max-width:560px){nav.in{justify-content:center;column-gap:18px}#live{width:100%;order:2;justify-content:center;margin:0}}
 #play{display:block;position:relative;width:100%;border:0;padding:0;margin-top:clamp(-90px,-5vw,-10px);background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #play:focus-visible{outline-offset:-6px}
-#play svg{display:block;position:relative;left:50%;translate:-50% 0;width:max(100%,700px);height:clamp(360px,51.7vw,570px);overflow:visible;user-select:none}
+#play svg{display:block;position:relative;left:50%;translate:-50% 0;width:max(100%,700px);height:clamp(360px,min(51.7vw,100svh - 345px),900px);overflow:visible;user-select:none}
+@media(orientation:portrait){#play svg{width:max(100%,clamp(700px,95svh,800px));height:clamp(360px,50svh,640px)}h1{font-size:clamp(46px,14.5vw,164px)}}
 #play text{font-family:Unbounded,sans-serif;font-weight:800;text-anchor:middle}
 #play #song text{font-family:Figtree,sans-serif;font-weight:700;text-anchor:start}
 #song,.hoert #chat{display:none}.hoert #song{display:block}
@@ -74,7 +76,7 @@ h1 i:nth-of-type(3){--y:-.32em;--r:15deg;--s:.68;animation-delay:-1.2s}
 @keyframes stups{40%{transform:scale(1.06,.88)}}
 #play.dreh .atem{animation:zitter .09s linear infinite alternate}
 @keyframes zitter{from{transform:translate(-3px,1px)}to{transform:translate(3px,-2px)}}
-@media(max-width:700px){#dosen{transform:translate(248px,0)}}
+@media(max-width:700px){#dosen{transform:translate(290px,0)}}
 .dose{transform-box:fill-box;transform-origin:0 100%;transition:transform .35s cubic-bezier(.5,0,.7,1.4)}.dose.um{transform:rotate(-88deg)}
 .scr{fill:#1b16a8}.auf,.oh{display:none}
 .atem{animation:atem 4s ease-in-out infinite;transform-origin:600px 505px}
