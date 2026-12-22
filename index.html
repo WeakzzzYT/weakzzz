@@ -65,10 +65,12 @@ h1 i:nth-of-type(3){--y:-.32em;--r:15deg;--s:.68;animation-delay:-1.2s}
 #schlaf text{transform-box:fill-box;transform-origin:center;transform:translate(var(--x),var(--y)) rotate(12deg);animation:schweb 4.2s linear infinite}
 #schlaf text:nth-child(1){--x:6px;--y:0px}#schlaf text:nth-child(2){--x:36px;--y:-52px;animation-delay:-1.4s}#schlaf text:nth-child(3){--x:72px;--y:-112px;animation-delay:-2.8s}
 @keyframes schweb{0%{transform:translate(0,14px) rotate(-8deg) scale(.45);opacity:0}15%{opacity:1}35%{transform:translate(38px,-38px) rotate(10deg) scale(.75)}65%{transform:translate(44px,-92px) rotate(-4deg) scale(1.05);opacity:1}100%{transform:translate(86px,-156px) rotate(16deg) scale(1.35);opacity:0}}
-.o-schal,.o-brille,.o-kappe,.o-krone{display:none}
-.t-schal .o-schal,.t-brille .o-brille,.t-kappe .o-kappe,.t-krone .o-krone{display:block}
+.o-schal,.o-brille,.o-kappe,.o-krone,.o-fliege,.o-kette,.o-bart,.o-drei,.o-beanie,.o-katze,.o-party,.o-wiki,.o-schein{display:none}
+.t-schal .o-schal,.t-brille .o-brille,.t-kappe .o-kappe,.t-krone .o-krone,.t-fliege .o-fliege,.t-kette .o-kette,.t-bart .o-bart,.t-drei .o-drei,.t-beanie .o-beanie,.t-katze .o-katze,.t-party .o-party,.t-wiki .o-wiki,.t-schein .o-schein{display:block}
+.t-rosa .leib1{fill:#ffc2d1}.t-rosa .leib2{fill:#f39ab3}.t-rosa .backe{fill:#ff6f91}
+.t-midas .leib1{fill:#ffd166}.t-midas .leib2{fill:#e0ab45}.t-midas .backe{fill:#ff8a5c}
 .t-gold .gold1{stroke:#d9a23b}.t-gold .gold2{fill:#ffd166}.t-gold .gold3{fill:#d9a23b}
-.boese,.schmoll,#muetze{display:none}.nacht:not(.t-kappe,.t-krone) #muetze{display:block}
+.boese,.schmoll,#muetze{display:none}.nacht:not(.hut) #muetze{display:block}
 #play:is(.sauer,.munter,.dreh):not([data-s=warten]) .auf{display:block}#play:is(.sauer,.munter,.dreh):not([data-s=warten]) .zu{display:none}
 .sauer :is(.boese,.schmoll){display:block}.sauer .lach{display:none}.sauer .backe{fill:var(--hot)}
 .weg #gesicht{display:none}
@@ -133,18 +135,21 @@ h1 i:nth-of-type(3){--y:-.32em;--r:15deg;--s:.68;animation-delay:-1.2s}
     <!-- Figur -->
     <ellipse cx="612" cy="508" rx="176" ry="13" fill="#2a21a8"/>
     <g class="atem" id="figur">
-      <path fill="url(#k)" d="M452 508C436 470 474 452 486 420 500 372 548 350 602 350S704 374 716 420C727 454 764 470 748 508 744 516 456 516 452 508Z"/>
-      <path fill="#a4a9f7" d="M716 420C727 454 764 470 748 508 745 515 700 514 650 514 712 500 716 460 700 398 708 404 713 411 716 420Z"/>
+      <path class="leib1" fill="url(#k)" d="M452 508C436 470 474 452 486 420 500 372 548 350 602 350S704 374 716 420C727 454 764 470 748 508 744 516 456 516 452 508Z"/>
+      <path class="leib2" fill="#a4a9f7" d="M716 420C727 454 764 470 748 508 745 515 700 514 650 514 712 500 716 460 700 398 708 404 713 411 716 420Z"/>
       <path class="gold1" fill="none" stroke="#070540" stroke-width="17" stroke-linecap="round" d="M491 424C490 300 712 300 711 424"/>
       <rect class="gold2" x="466" y="392" width="42" height="76" rx="20" fill="#ff5b4d"/><rect class="gold3" x="694" y="392" width="42" height="76" rx="20" fill="#c93a35"/>
       <g class="o-schal"><g id="f-schal" clip-path="url(#leib)"><path fill="#e5202e" d="M430 482Q600 500 770 482V520H430z"/><path stroke="#fff" stroke-width="15" d="M478 478v44M530 482v40M582 484v38M634 484v38M686 482v40M738 478v44"/></g></g>
+      <g class="o-fliege"><g id="f-fliege"><path fill="#ff5b4d" d="M604 496 562 478Q556 496 562 514ZM604 496 646 478Q652 496 646 514Z"/><path fill="#c93a35" d="M604 496 562 502V514ZM604 496 646 502V514Z"/><circle cx="604" cy="496" r="9" fill="#c93a35"/></g></g><g class="o-kette"><g id="f-kette"><g clip-path="url(#leib)"><path fill="none" stroke="#d9a23b" stroke-width="10" d="M452 474Q604 520 756 474"/><path fill="none" stroke="#ffd166" stroke-width="10" stroke-dasharray="11 5" d="M452 474Q604 520 756 474"/></g><circle cx="604" cy="499" r="15" fill="#ffd166" stroke="#d9a23b" stroke-width="3"/><path fill="#1d0340" d="M597 492h14v4l-8 6h8v5h-14v-4l8-6h-8z"/></g></g>
       <g id="gesicht"><path fill="none" stroke="#070540" stroke-width="7" stroke-linecap="round" d="M487 466Q492 496 540 490"/><circle cx="545" cy="489" r="8" fill="#070540"/>
       <g fill="none" stroke="#0a0748" stroke-width="8" stroke-linecap="round"><path class="zu" d="M540 438q18 15 36 0M626 438q18 15 36 0"/><path class="lach" stroke-width="6" d="M592 464q9 8 18 0"/></g>
       <g class="auf"><circle cx="558" cy="434" r="20" fill="#0a0748"/><circle cx="644" cy="434" r="20" fill="#0a0748"/><circle cx="565" cy="427" r="7" fill="#fff"/><circle cx="651" cy="427" r="7" fill="#fff"/></g><ellipse class="oh" cx="601" cy="470" rx="10" ry="12" fill="#0a0748"/>
       <g class="backe" fill="#ff9d94"><ellipse cx="528" cy="462" rx="14" ry="8"/><ellipse cx="674" cy="462" rx="14" ry="8"/></g>
       <g fill="none" stroke="#0a0748" stroke-width="9" stroke-linecap="round"><path class="boese" d="M534 402l42 13M668 402l-42 13"/><path class="schmoll" stroke-width="6" d="M590 474q11-10 22 0"/></g>
+      <g class="o-bart"><g id="f-bart"><path fill="#3a0f6b" d="M601 458C590 446 564 448 550 466 547 471 543 472 538 470 544 484 582 482 601 467 620 482 658 484 664 470 659 472 655 471 652 466 638 448 612 446 601 458Z"/></g></g><g class="o-drei"><g id="f-drei"><path fill="#f1f2ff" d="M500 408H704V424L690 428V462H614L608 446H594L588 462H512V428L500 424z"/><path fill="#ff5b4d" d="M522 416h62v38h-62z"/><path fill="#2a25c4" d="M618 416h62v38h-62z"/><path fill="#fff" opacity=".35" d="M530 416h14l-22 26v-16zM626 416h14l-22 26v-16z"/></g></g>
       <g class="o-brille"><g id="f-brille"><path fill="#070540" d="M506 414H696V426L684 428C682 452 670 464 646 464S612 452 608 430H594C590 452 580 464 556 464S520 452 518 428L506 426z"/><path fill="#8f97ff" d="M532 426h16l-16 22zM556 426h8l-24 32-4-4zM622 426h16l-16 22zM646 426h8l-24 32-4-4z"/></g></g></g>
       <g class="o-kappe"><g id="f-kappe"><path fill="#ff5b4d" d="M518 368C516 300 556 282 604 282S692 300 690 368Q604 334 518 368Z"/><path fill="#c93a35" d="M640 288C678 298 692 326 690 368Q668 356 646 351C656 330 654 306 640 288Z"/><path fill="#070540" d="M502 372Q604 314 706 372Q604 350 502 372Z"/><path fill="#f1f2ff" d="M588 300h32v9l-17 14h17v9h-33v-9l17-14h-16z"/><circle cx="604" cy="282" r="6" fill="#070540"/></g></g>
+      <g class="o-beanie"><g id="f-beanie"><path fill="#57268f" d="M518 362C512 300 556 278 604 278S696 300 690 362Q604 330 518 362Z"/><path fill="#3a0f6b" d="M644 285C684 296 694 326 690 362L652 350C660 326 658 302 644 285Z"/><path fill="none" stroke="#8f97ff" stroke-width="28" stroke-linecap="round" d="M522 364Q604 330 686 364"/><path fill="none" stroke="#6067dd" stroke-width="28" stroke-dasharray="4 15" d="M522 364Q604 330 686 364"/><circle cx="604" cy="274" r="17" fill="#8f97ff"/></g></g><g class="o-katze"><g id="f-katze"><path fill="#1d0340" d="M508 384C504 344 508 312 520 288 544 300 566 318 582 342ZM700 384C704 344 700 312 688 288 664 300 642 318 626 342Z"/><path fill="#ff9d94" d="M521 358C519 338 521 322 527 308 541 316 553 327 563 341ZM687 358C689 338 687 322 681 308 667 316 655 327 645 341Z"/></g></g><g class="o-party"><g id="f-party"><clipPath id="c-party"><path d="M552 348 604 258 656 348Q604 328 552 348Z"/></clipPath><g clip-path="url(#c-party)"><path fill="#ff5b4d" d="M540 250h130v110H540z"/><path stroke="#ffd166" stroke-width="13" d="M540 326 680 262M540 366 700 292M560 392 710 324"/><path fill="#1d0340" opacity=".18" d="M604 250 670 360H622z"/></g><path fill="#8f97ff" d="m604 238 6 11 13-3-5 12 10 9-13 3-2 13-9-9-9 9-2-13-13-3 10-9-5-12 13 3z"/></g></g><g class="o-wiki"><g id="f-wiki"><path fill="#f1f2ff" d="M532 334C486 334 462 304 470 262 482 290 504 300 540 298ZM676 334C722 334 746 304 738 262 726 290 704 300 668 298Z"/><path fill="#b9bdff" d="M532 334C486 334 462 304 470 262 474 306 498 322 534 320ZM676 334C722 334 746 304 738 262 734 306 710 322 674 320Z"/><path fill="#8f97ff" d="M516 366C514 302 556 280 604 280S694 302 692 366Q604 334 516 366Z"/><path fill="#6067dd" d="M640 286C684 298 694 326 692 366L654 353C660 328 658 304 640 286Z"/><path fill="none" stroke="#ffd166" stroke-width="16" d="M516 364Q604 330 692 364M604 280v64"/><g fill="#d9a23b"><circle cx="546" cy="353" r="5"/><circle cx="604" cy="346" r="5"/><circle cx="662" cy="353" r="5"/></g></g></g><g class="o-schein"><g id="f-schein"><ellipse cx="604" cy="296" rx="66" ry="15" fill="none" stroke="#d9a23b" stroke-width="13"/><ellipse cx="604" cy="293" rx="66" ry="15" fill="none" stroke="#ffd166" stroke-width="10"/></g></g>
       <g class="o-krone"><g id="f-krone"><path fill="#ffd166" d="M530 358 516 288 562 318 604 270 646 318 692 288 678 358Q604 332 530 358Z"/><path fill="#d9a23b" d="M678 358 692 288 656 312 648 347Q664 351 678 358Z"/><circle cx="604" cy="268" r="9" fill="#ff5b4d"/><circle cx="514" cy="286" r="8" fill="#8f97ff"/><circle cx="694" cy="286" r="8" fill="#8f97ff"/><circle cx="604" cy="324" r="8" fill="#ff5b4d"/></g></g>
       <g id="muetze"><path fill="#8f97ff" d="M520 364C532 306 590 280 654 284 718 288 752 326 764 382 742 350 706 336 690 364 640 336 566 336 520 364Z"/><path fill="#6067dd" d="M654 284C718 288 752 326 764 382 742 350 706 336 690 364 700 326 690 298 654 284Z"/><path fill="none" stroke="#f1f2ff" stroke-width="22" stroke-linecap="round" d="M520 366Q604 330 690 366"/><circle cx="764" cy="388" r="17" fill="#f1f2ff"/></g>
     </g>
@@ -241,15 +246,16 @@ a.dc:hover,a.st:hover{padding-bottom:calc(clamp(24px,3.4vw,48px) + 12px)}
 .erf li{padding:16px 18px;border-radius:12px;background:var(--deep);color:var(--soft)}
 .erf li strong{display:block;font-size:18px;color:var(--ink)}
 .erf li.ok{background:var(--peri);color:var(--dark)}.erf li.ok strong{color:var(--dark)}
-.schrank{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(40px,5vw,64px)}
-.schrank>svg{width:100%;display:block;background:var(--mid);border-radius:16px}
+.schrank{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:clamp(40px,5vw,64px)}
+.schrank>svg{position:sticky;top:20px;width:100%;display:block;background:var(--mid);border-radius:16px}
 .schrank h3{font-size:clamp(22px,3vw,32px)}.schrank p{margin:8px 0 18px;color:var(--soft)}
-#wahl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,136px),1fr));gap:10px}
+#wahl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,clamp(130px,13vw,160px)),1fr));gap:10px}
 #wahl button{display:grid;justify-items:center;gap:6px;padding:14px 10px;border:3px solid transparent;border-radius:12px;background:var(--mid);color:var(--ink);font:700 16px/1.25 Figtree,sans-serif;cursor:pointer}
 #wahl svg{width:84px;height:50px}#wahl small{font-weight:500;font-size:14px;color:var(--soft)}
 #wahl [aria-pressed=true]{border-color:var(--ink)}
 #wahl :disabled{background:var(--deep);cursor:default}#wahl :disabled svg{opacity:.28}
-@media(max-width:640px){.schrank{grid-template-columns:1fr}.schrank>svg{max-width:300px}}
+#knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}#knoepfe[hidden]{display:none}
+@media(max-width:640px){.schrank{display:block}.schrank>svg{position:sticky;top:10px;z-index:2;width:100%;height:150px;margin:0 0 20px;box-shadow:0 0 0 10px var(--bg)}}
 #pop{position:fixed;z-index:5;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:min(330px,calc(100vw - 32px));padding:14px 18px;border-radius:12px;background:var(--ink);color:var(--dark);box-shadow:0 10px 0 #07053f59;pointer-events:none;transform:translateY(160%);visibility:hidden;transition:transform .35s ease-out,visibility .35s}
 #pop.da{transform:none;visibility:visible}#pop small{display:block;font-size:14px}#pop strong{font:800 18px/1.25 Unbounded,sans-serif}
 #nachts{position:fixed;inset:0;z-index:4;overflow:hidden;background:#05042cd1;pointer-events:none}
@@ -258,7 +264,7 @@ a.dc:hover,a.st:hover{padding-bottom:calc(clamp(24px,3.4vw,48px) + 12px)}
 </style>
 <section class="erf" id="erfolge"><div class="in"><header><h2>Erfolge</h2><b id="stand">0 von 10</b></header><ul id="liste"></ul>
   <div class="schrank"><svg id="spiegel" class="wach" viewBox="420 250 372 276" aria-hidden="true"></svg>
-  <div><h3>Outfits</h3><p>Je mehr Erfolge du hast, desto mehr kann die Figur anziehen.</p><div id="wahl"></div></div></div></div></section>
+  <div><h3>Outfits</h3><p>Je mehr Erfolge du hast, desto mehr kann die Figur anziehen.</p><div id="knoepfe" hidden><button class="teil" id="zufall">Zufälliges Outfit</button><button class="teil" id="nackt">Alles ausziehen</button></div><div id="wahl"></div></div></div></div></section>
 
 <style>
 .setup{background:var(--deep);padding-block:clamp(48px,7vw,96px)}
@@ -307,27 +313,43 @@ const E={
 // Outfits: Name, nötige Erfolge, Symbol, Platz (nur eins pro Platz)
 const O={
  brille:['Sonnenbrille',1,'500 392 202 92','<use href="#f-brille"/>','augen'],
+ bart:['Schnurrbart',1,'526 436 150 58','<use href="#f-bart"/>','mund'],
  schal:['Rot-weißer Schal',2,'446 462 312 66','<use href="#f-schal"/>','hals'],
+ beanie:['Beanie',2,'496 250 216 134','<use href="#f-beanie"/>','kopf'],
+ fliege:['Fliege',3,'540 464 128 64','<use href="#f-fliege"/>','hals'],
+ katze:['Katzenohren',3,'490 276 228 116','<use href="#f-katze"/>','kopf'],
  kappe:['Kappe',4,'496 270 216 112','<use href="#f-kappe"/>','kopf'],
+ drei:['3D-Brille',4,'490 392 224 86','<use href="#f-drei"/>','augen'],
+ party:['Partyhut',5,'520 228 168 128','<use href="#f-party"/>','kopf'],
+ rosa:['Rosa Figur',5,'432 338 340 186','<path fill="#ffc2d1" d="M452 508C436 470 474 452 486 420 500 372 548 350 602 350S704 374 716 420C727 454 764 470 748 508 744 516 456 516 452 508Z"/><path fill="none" stroke="#0a0748" stroke-width="10" stroke-linecap="round" d="M540 438q18 15 36 0M626 438q18 15 36 0M590 466q11 9 22 0"/>','farbe'],
  gold:['Goldenes Headset',6,'456 316 292 162','<path fill="none" stroke="#d9a23b" stroke-width="20" d="M491 424C490 300 712 300 711 424"/><rect x="462" y="384" width="50" height="88" rx="24" fill="#ffd166"/><rect x="690" y="384" width="50" height="88" rx="24" fill="#d9a23b"/>','ohr'],
- krone:['Krone',8,'500 254 208 110','<use href="#f-krone"/>','kopf']};
+ kette:['Goldkette',6,'446 462 316 62','<use href="#f-kette"/>','hals'],
+ wiki:['Wikingerhelm',7,'456 252 296 126','<use href="#f-wiki"/>','kopf'],
+ krone:['Krone',8,'500 254 208 110','<use href="#f-krone"/>','kopf'],
+ midas:['Goldene Figur',9,'432 338 340 186','<path fill="#ffd166" d="M452 508C436 470 474 452 486 420 500 372 548 350 602 350S704 374 716 420C727 454 764 470 748 508 744 516 456 516 452 508Z"/><path fill="none" stroke="#0a0748" stroke-width="10" stroke-linecap="round" d="M540 438q18 15 36 0M626 438q18 15 36 0M590 466q11 9 22 0"/>','farbe'],
+ schein:['Heiligenschein',10,'526 268 156 56','<use href="#f-schein"/>','kopf']};
 const $=i=>document.getElementById(i),K='weakzzz-erfolge',hat=new Set(),reihe=[];let laeuft=false;
 try{for(const k of JSON.parse(localStorage.getItem(K)||'[]'))if(k in E)hat.add(k)}catch{}
 const an=new Set();let frei=false;
 try{for(const k of JSON.parse(localStorage.getItem('weakzzz-outfit')||'[]'))if(k in O&&hat.size>=O[k][1])an.add(k)}catch{}
 const kopie=$('figur').cloneNode(true);kopie.querySelector('#muetze').remove();kopie.removeAttribute('id');kopie.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));$('spiegel').append(kopie);
-const ziehan=()=>{for(const k in O){for(const w of ['play','spiegel'])$(w).classList.toggle('t-'+k,an.has(k));$('w-'+k).setAttribute('aria-pressed',an.has(k))}};
+const ziehan=()=>{for(const k in O){for(const w of ['play','spiegel'])$(w).classList.toggle('t-'+k,an.has(k));$('w-'+k).setAttribute('aria-pressed',an.has(k))}
+  $('play').classList.toggle('hut',[...an].some(k=>O[k][4]==='kopf'))};
+const merk=()=>{try{localStorage.setItem('weakzzz-outfit',JSON.stringify([...an]))}catch{}ziehan()};
+$('nackt').addEventListener('click',()=>{an.clear();merk()});
+$('zufall').addEventListener('click',()=>{const vor=[...an].join();for(let v=0;v<8;v++){an.clear();const p={};for(const k in O)if(frei||hat.size>=O[k][1])(p[O[k][4]]??=[]).push(k);for(const l of Object.values(p))if(Math.random()<.65)an.add(l[Math.floor(Math.random()*l.length)]);if(an.size&&[...an].join()!==vor)break}merk()});
 const schrank=()=>{const fokus=document.activeElement?.id;
   $('wahl').innerHTML=Object.entries(O).map(([k,[n,z,v,f]])=>{const zu=!frei&&hat.size<z;return `<button id="w-${k}" ${zu?'disabled':''}><svg viewBox="${v}" aria-hidden="true">${f}</svg>${n}<small>${zu?'ab '+z+(z===1?' Erfolg':' Erfolgen'):'freigeschaltet'}</small></button>`}).join('');
   for(const k in O)$('w-'+k).addEventListener('click',()=>{
     if(an.has(k))an.delete(k);else{for(const a of an)if(O[a][4]===O[k][4])an.delete(a);an.add(k)}
-    try{localStorage.setItem('weakzzz-outfit',JSON.stringify([...an]))}catch{}ziehan()});
+    merk()});
+  $('knoepfe').hidden=!frei&&!hat.size;
   ziehan();if(fokus?.startsWith('w-'))$(fokus).focus()};
 self.alleOutfits=()=>{frei=true;schrank()};
 const mal=()=>{schrank();$('stand').textContent=hat.size+' von '+Object.keys(E).length;
   $('liste').innerHTML=Object.entries(E).map(([k,[n,t,g]])=>{const o=hat.has(k);return `<li class="${o?'ok':''}"><strong>${g&&!o?'Geheimer Erfolg':n}</strong>${g&&!o?'Finde ihn selbst heraus.':t}</li>`}).join('')};
 const pop=()=>{const k=reihe.shift();if(!k){laeuft=false;return}laeuft=true;$('pop').innerHTML=`<small>${k[0]}</small><strong>${k[1]}</strong>`;$('pop').classList.add('da');setTimeout(()=>{$('pop').classList.remove('da');setTimeout(pop,400)},3200)};
-self.erfolg=k=>{if(hat.has(k))return;hat.add(k);try{localStorage.setItem(K,JSON.stringify([...hat]))}catch{}mal();reihe.push(['Erfolg freigeschaltet',E[k][0]]);for(const o of Object.values(O))if(o[1]===hat.size)reihe.push(['Neues Outfit',o[0]]);if(!laeuft)pop()};
+self.erfolg=k=>{if(hat.has(k))return;hat.add(k);try{localStorage.setItem(K,JSON.stringify([...hat]))}catch{}mal();reihe.push(['Erfolg freigeschaltet',E[k][0]]);const neu=Object.values(O).filter(o=>o[1]===hat.size).map(o=>o[0]);if(neu.length)reihe.push([neu.length>1?'Neue Outfits':'Neues Outfit',neu.join(' und ')]);if(!laeuft)pop()};
 self.kopier=(b,t)=>{const fertig=m=>{b.textContent=m;clearTimeout(b.t);b.t=setTimeout(()=>b.textContent='Score kopieren',2200)};
   try{navigator.clipboard.writeText(t).then(()=>fertig('Kopiert!'),()=>fertig('Kopieren blockiert'))}catch{fertig('Kopieren blockiert')}};
 mal();
