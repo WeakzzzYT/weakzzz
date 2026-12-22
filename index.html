@@ -69,7 +69,7 @@ h1 i:nth-of-type(3){--y:-.32em;--r:15deg;--s:.68;animation-delay:-1.2s}
 .hoert:not([data-s=warten]) .atem{animation:nick .62s ease-in-out infinite alternate}
 @keyframes nick{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg) scale(1.01,.98)}}
 #schlaf{display:none;pointer-events:none}
-#play:is(:not(.wach),.nacht):not(.munter,.sauer,.weg,.dreh)[data-s=start] #schlaf{display:block}
+#play.pennt:not(.munter,.sauer,.weg,.dreh)[data-s=start] #schlaf{display:block}
 #schlaf text{transform-box:fill-box;transform-origin:center;transform:translate(var(--x),var(--y)) rotate(12deg);animation:schweb 4.2s linear infinite}
 #schlaf text:nth-child(1){--x:6px;--y:0px}#schlaf text:nth-child(2){--x:36px;--y:-52px;animation-delay:-1.4s}#schlaf text:nth-child(3){--x:72px;--y:-112px;animation-delay:-2.8s}
 @keyframes schweb{0%{transform:translate(0,14px) rotate(-8deg) scale(.45);opacity:0}15%{opacity:1}35%{transform:translate(38px,-38px) rotate(10deg) scale(.75)}65%{transform:translate(44px,-92px) rotate(-4deg) scale(1.05);opacity:1}100%{transform:translate(86px,-156px) rotate(16deg) scale(1.35);opacity:0}}
@@ -79,7 +79,7 @@ h1 i:nth-of-type(3){--y:-.32em;--r:15deg;--s:.68;animation-delay:-1.2s}
 .t-rosa .leib1{fill:#ffc2d1}.t-rosa .leib2{fill:#f39ab3}.t-rosa .backe{fill:#ff6f91}
 .t-midas .leib1{fill:#ffd166}.t-midas .leib2{fill:#e0ab45}.t-midas .backe{fill:#ff8a5c}
 .t-gold .gold1{stroke:#d9a23b}.t-gold .gold2{fill:#ffd166}.t-gold .gold3{fill:#d9a23b}
-.boese,.schmoll,#muetze{display:none}.nacht:not(.hut) #muetze{display:block}
+.boese,.schmoll,#muetze{display:none}.pennt:not(.hut) #muetze{display:block}
 #play:is(.sauer,.munter,.dreh):not([data-s=warten]) .auf{display:block}#play:is(.sauer,.munter,.dreh):not([data-s=warten]) .zu{display:none}
 .sauer :is(.boese,.schmoll){display:block}.sauer .lach{display:none}.sauer .backe{fill:var(--hot)}
 .weg #gesicht{display:none}
@@ -109,7 +109,7 @@ h1 i:nth-of-type(3){--y:-.32em;--r:15deg;--s:.68;animation-delay:-1.2s}
   <div id="schnee" aria-hidden="true"></div>
   <nav class="in" aria-label="Seite"><span id="live" role="status" hidden></span><a href="#links">Links</a><a href="#aim">Aim-Trainer</a><a class="breit" href="#spiele">Spiele</a><a href="#erfolge">Erfolge</a><a href="#setup">Setup</a></nav>
   <h1 aria-label="weakzzz">weak<i>z</i><i>z</i><i>z</i></h1>
-  <button id="play" data-s="start" aria-label="Reaktionstest: starten, warten, bei Rot klicken">
+  <button id="play" class="wach" data-s="start" aria-label="Reaktionstest: starten, warten, bei Rot klicken">
   <svg viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
     <defs>
       <linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5a4ff0"/><stop offset="1" stop-color="#3d33cf"/></linearGradient>
@@ -388,7 +388,7 @@ addEventListener('keydown',e=>{if(e.key.length===1)code(e.key.toLowerCase())});
 function code(c){tipp=(tipp+c).slice(-3);if(tipp!=='zzz'||$('nachts'))return;tipp='';
   const n=document.createElement('div');n.id='nachts';n.setAttribute('aria-hidden','true');n.innerHTML=Array.from({length:16},(_,i)=>`<i style="left:${i*6.2+Math.random()*3}%;font-size:${34+Math.random()*70}px;animation-delay:${(Math.random()*1.6).toFixed(2)}s">z</i>`).join('');
   document.body.append(n);setTimeout(()=>n.remove(),7600);erfolg('licht')}
-const h=new Date().getHours();$('play').classList.toggle('nacht',h<6);if(h===4)erfolg('vier');
+if(new Date().getHours()===4)erfolg('vier');
 }
 { // Figur und Dosen
 const p=document.getElementById('play'),svg=p.querySelector('svg'),info=document.getElementById('info'),dosen=p.querySelectorAll('.dose'),auf=p.querySelector('.auf');
@@ -456,7 +456,7 @@ self.zeigStatus=d=>{
   document.querySelectorAll('[data-spiel]').forEach(a=>a.querySelector('mark').hidden=!(spiel&&spiel.name.toLowerCase().includes(a.dataset.spiel)));
   const text=spiel?'zockt gerade '+spiel.name+(spiel.timestamps?.start?' seit '+dauer(spiel.timestamps.start):''):{online:'ist online',idle:'ist kurz AFK',dnd:'will nicht gestört werden'}[st]||'schläft gerade';
   l.hidden=false;l.dataset.live=st;l.textContent=text;
-  $('play').classList.toggle('wach',!!spiel||st==='online'||st==='dnd');
+  $('play').classList.toggle('wach',st!=='offline');$('play').classList.toggle('pennt',st==='offline');
   $('fuss').textContent='weakzzz '+(spiel?'zockt gerade '+spiel.name:text)+'.';
   $('dctext').textContent=spiel?'Ich zocke gerade '+spiel.name+'. Adde mich!':st==='online'?'Ich bin online. Adde mich!':'Adde mich und zock mit.';
 };
