@@ -48,6 +48,16 @@ h1 i:nth-of-type(3){--y:-.32em;--r:15deg;--s:.68;animation-delay:-1.2s}
 .hero>:not(#schnee){position:relative}
 #schnee i{position:absolute;top:-14px;border-radius:50%;background:#f1f2ff;animation:fall linear infinite;will-change:transform}
 @keyframes fall{0%{transform:translate(0,0)}25%{transform:translate(var(--w),27vh)}50%{transform:translate(0,54vh)}75%{transform:translate(calc(var(--w)*-1),81vh)}100%{transform:translate(0,108vh)}}
+#schneemann>*{transform-origin:384px 508px;transition:transform .5s cubic-bezier(.3,1.5,.6,1),opacity .3s}
+#sm-pf{transform:scale(.2,.4);opacity:0}
+#sm-hut{transform-origin:384px 350px!important}#sm-na{transform-origin:376px 374px!important}#sm-al{transform-origin:340px 400px!important}#sm-ar{transform-origin:428px 400px!important}
+.s1 #sm-k{transform:scale(1.05,.92)}.s1 #sm-hut{transform:translate(1px,12px) rotate(4deg)}.s1 #sm-na{transform:translate(0,11px)}.s1 :is(#sm-al,#sm-ar){transform:translate(0,8px) rotate(3deg)}
+.s2 #sm-k{transform:scale(1.13,.78)}.s2 #sm-hut{transform:translate(-2px,34px) rotate(-7deg)}.s2 #sm-na{transform:translate(0,30px) rotate(-14deg)}.s2 #sm-al{transform:translate(-5px,23px) rotate(-20deg)}.s2 #sm-ar{transform:translate(5px,23px) rotate(20deg)}
+.s1 #sm-pf{transform:scale(.7);opacity:.7}.s2 #sm-pf{transform:scale(.88);opacity:.9}
+#schneemann.matsch>*{transition:transform .9s cubic-bezier(.55,0,.8,.6),opacity .5s}
+.matsch #sm-k{transform:scale(1.25,.1)}.matsch #sm-pf{transform:none;opacity:1}
+.matsch #sm-hut{transform:translate(12px,146px) rotate(-9deg)}.matsch #sm-na{transform:translate(-26px,126px) rotate(24deg)}
+.matsch #sm-al{transform:translate(4px,102px) rotate(-26deg)}.matsch #sm-ar{transform:translate(0,103px) rotate(30deg)}
 #kette g{animation:blink 2.4s ease-in-out infinite}#kette g:nth-of-type(2){animation-delay:-.6s}#kette g:nth-of-type(3){animation-delay:-1.2s}#kette g:nth-of-type(4){animation-delay:-1.8s}
 @keyframes blink{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.fest #schnee{display:none}}
@@ -87,7 +97,7 @@ h1 i:nth-of-type(3){--y:-.32em;--r:15deg;--s:.68;animation-delay:-1.2s}
 @keyframes stups{40%{transform:scale(1.06,.88)}}
 #play.dreh .atem{animation:zitter .09s linear infinite alternate}
 @keyframes zitter{from{transform:translate(-3px,1px)}to{transform:translate(3px,-2px)}}
-@media(max-width:700px){#dosen{transform:translate(290px,0)}}
+@media(max-width:700px){#dosen{transform:translate(290px,0)}.fest #dosen{transform:translate(722px,0)}}
 .dose{transform-box:fill-box;transform-origin:0 100%;transition:transform .35s cubic-bezier(.5,0,.7,1.4)}.dose.um{transform:rotate(-88deg)}
 .scr{fill:#1b16a8}.auf,.oh{display:none}
 .atem{animation:atem 4s ease-in-out infinite;transform-origin:600px 505px}
@@ -144,6 +154,16 @@ h1 i:nth-of-type(3){--y:-.32em;--r:15deg;--s:.68;animation-delay:-1.2s}
     <g fill="#ff5b4d"><circle cx="1171" cy="312" r="8"/><circle cx="1171" cy="383" r="8"/><circle cx="1171" cy="454" r="8"/></g>
     <!-- Dosen -->
     <g id="dosen"><path fill="#2f27b8" d="M52 502h120l30 9H60z"/><g class="dose"><rect x="50" y="418" width="46" height="86" rx="8" fill="#ff5b4d"/><path fill="#c93a35" d="M82 418h6a8 8 0 0 1 8 8v70a8 8 0 0 1-8 8h-6z"/><path fill="#f1f2ff" d="M58 446h22l-14 16h14v8H57l14-16H58z"/></g><g class="dose"><rect x="108" y="418" width="46" height="86" rx="8" fill="#8f97ff"/><path fill="#6067dd" d="M140 418h6a8 8 0 0 1 8 8v70a8 8 0 0 1-8 8h-6z"/><path fill="#100c86" d="M116 446h22l-14 16h14v8h-23l14-16h-13z"/></g></g>
+    <g class="deko-fest" id="schneemann">
+      <g id="sm-pf"><ellipse cx="384" cy="508" rx="66" ry="11" fill="#b9d4ff"/><ellipse cx="372" cy="505" rx="38" ry="5" fill="#e6f1ff"/></g>
+      <g id="sm-al"><path fill="none" stroke="#8a5a3c" stroke-width="6" stroke-linecap="round" d="M358 414 326 392M336 399l-2-14M334 398l-13 3"/></g>
+      <g id="sm-ar"><path fill="none" stroke="#8a5a3c" stroke-width="6" stroke-linecap="round" d="M410 414 440 390M431 397l1-14M432 397l13 2"/></g>
+      <g id="sm-k"><circle cx="384" cy="467" r="42" fill="#f8f9ff"/><path fill="#c9ccff" d="M412 436a42 42 0 0 1-56 62 42 42 0 0 0 56-62z"/><circle cx="384" cy="413" r="31" fill="#f8f9ff"/><path fill="#c9ccff" d="M404 390a31 31 0 0 1-40 46 31 31 0 0 0 40-46z"/><circle cx="384" cy="370" r="24" fill="#f8f9ff"/><path fill="#c9ccff" d="M399 352a24 24 0 0 1-30 36 24 24 0 0 0 30-36z"/>
+        <path fill="#e5202e" d="M361 386Q384 398 407 386V397Q384 409 361 397Z"/><path fill="#b3182a" d="M396 395l12-3 4 28-12 2z"/>
+        <g fill="#0a0748"><circle cx="375" cy="365" r="3.6"/><circle cx="392" cy="365" r="3.6"/><circle cx="382" cy="418" r="3.6"/><circle cx="382" cy="431" r="3.6"/><circle cx="382" cy="456" r="4"/></g><path fill="none" stroke="#0a0748" stroke-width="3" stroke-linecap="round" d="M376 380q8 5 16 0"/></g>
+      <path id="sm-na" fill="#ff8a3d" d="M385 369 385 377 360 376Z"/>
+      <g id="sm-hut"><path fill="#1d0340" d="M364 312h40v36h-40z"/><path fill="#e5202e" d="M364 336h40v9h-40z"/><rect x="353" y="346" width="62" height="8" rx="4" fill="#1d0340"/></g>
+    </g>
     <!-- Figur -->
     <ellipse cx="612" cy="508" rx="176" ry="13" fill="#2a21a8"/>
     <g class="atem" id="figur">
@@ -392,7 +412,7 @@ if(new Date().getHours()===4)erfolg('vier');
 }
 { // Figur und Dosen
 const p=document.getElementById('play'),svg=p.querySelector('svg'),info=document.getElementById('info'),dosen=p.querySelectorAll('.dose'),auf=p.querySelector('.auf');
-let n=0,zuletzt=0,um=0,t1,t2,t3;
+let n=0,zuletzt=0,um=0,stufe=0,t1,t2,t3,t4;const mann=document.getElementById('schneemann');
 const neu=k=>{p.classList.remove(k);void p.offsetWidth;p.classList.add(k)};
 self.ruhe=()=>{n=0;clearTimeout(t1);p.classList.remove('sauer','weg','munter')};
 const punkt=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
@@ -404,6 +424,12 @@ self.stups=e=>{
     dosen[d].classList.add('um');setTimeout(()=>dosen[d].classList.remove('um'),1100);um++;
     if(um%10===0){ruhe();p.classList.add('dreh');info.textContent='Zu viel Koffein!';erfolg('dosen');clearTimeout(t2);t2=setTimeout(()=>p.classList.remove('dreh'),6000)}
     else info.textContent=um<4?'Hey, die war noch voll.':'Noch eine Dose weg.';
+    return true}
+  if(drin(mann)&&!(x>455)){
+    if(mann.classList.contains('matsch'))return true;
+    clearTimeout(t4);stufe++;mann.classList.remove('s1','s2');
+    if(stufe<3){mann.classList.add('s'+stufe);info.textContent=['Vorsicht, warme Finger!','Er wird schon ganz weich.'][stufe-1];t4=setTimeout(()=>{mann.classList.remove('s1','s2');stufe=0},4000)}
+    else{mann.classList.add('matsch');info.textContent='Geschmolzen. Er kommt gleich wieder.';t4=setTimeout(()=>{mann.classList.remove('matsch');stufe=0},5000)}
     return true}
   if(!(x>455&&x<748&&y>345&&y<508))return false;
   if(p.classList.contains('weg')){info.textContent='Redet gerade nicht mit dir.';return true}
