@@ -95,7 +95,7 @@ h1 i:nth-of-type(3){--y:-.32em;--r:15deg;--s:.68;animation-delay:-1.2s}
 .werte dd{margin:0;font:800 24px/1.2 Unbounded,sans-serif;font-variant-numeric:tabular-nums}
 </style>
 <section class="hero">
-  <nav class="in" aria-label="Seite"><span id="live" role="status" hidden></span><a href="#links">Links</a><a href="#aim">Aim-Trainer</a><a href="#erfolge">Erfolge</a><a href="#setup">Setup</a></nav>
+  <nav class="in" aria-label="Seite"><span id="live" role="status" hidden></span><a href="#links">Links</a><a href="#aim">Aim-Trainer</a><a class="breit" href="#spiele">Spiele</a><a href="#erfolge">Erfolge</a><a href="#setup">Setup</a></nav>
   <h1 aria-label="weakzzz">weak<i>z</i><i>z</i><i>z</i></h1>
   <button id="play" data-s="start" aria-label="Reaktionstest: starten, warten, bei Rot klicken">
   <svg viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
@@ -202,6 +202,36 @@ a.dc:hover,a.st:hover{padding-bottom:calc(clamp(24px,3.4vw,48px) + 12px)}
   <dl class="hud in"><div><dt>Zeit</dt><dd id="zeit">30</dd></div><div><dt>Punkte</dt><dd id="pkt">0</dd></div><div><dt>Trefferquote</dt><dd id="quote">–</dd></div><div><dt>Dein Rekord</dt><dd id="arek">–</dd></div></dl>
   <div id="feld"><div id="vor"><h2 id="atit">Aim-Trainer</h2><p id="atxt">Schieß in 30 Sekunden so viele z ab, wie du kannst. Jeder Fehlschuss kostet einen Punkt.</p><button id="los">Starten</button><button class="teil" id="teil2" hidden>Score kopieren</button></div></div>
 </section>
+
+<style>
+.spiele{background:var(--deep);padding-block:clamp(48px,7vw,96px)}
+.spiele .paar{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.spiele article{position:relative;overflow:hidden;border-radius:16px;background:var(--mid)}
+.spiele article>svg{display:block;width:100%}
+.spiele article>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px;padding:20px 24px 24px}
+.spiele h3{font-size:clamp(24px,3.4vw,42px)}
+.spiele p{color:var(--soft);font-weight:600}
+.spiele mark{position:absolute;left:16px;top:16px;padding:6px 14px;border-radius:99px;background:var(--dark);color:var(--ink);font-weight:700;font-size:15px}
+.spiele mark[hidden]{display:none}
+@media(max-width:640px){.spiele .paar{grid-template-columns:1fr}}
+@media(max-width:560px){.breit{display:none!important}}
+</style>
+<section class="spiele" id="spiele"><div class="in"><h2>Lieblingsspiele</h2><div class="paar">
+  <article data-spiel="valorant"><svg viewBox="0 0 600 340" aria-hidden="true">
+    <path fill="#ff5b4d" d="M0 0h600v340H0z"/><path fill="#ff8a7f" d="M0 0h210L90 250H0z"/>
+    <path fill="#c93a35" d="M0 250h600v90H0z"/><path fill="#a82c30" d="M0 250h600v12H0z"/>
+    <path fill="#e04a40" d="M430 40h170v210H430z"/><path fill="#1d0340" d="M462 96h84v154h-84z"/>
+    <circle cx="318" cy="150" r="46" fill="#f1f2ff"/><path fill="#b9bdff" d="M334 107a46 46 0 0 1-32 86 46 46 0 0 0 32-86z"/><path fill="#1d0340" d="M296 130h44v13l-24 19h24v13h-46v-13l24-19h-22z"/>
+    <path fill="#3a0f6b" d="M120 158h170v126H120z"/><path fill="#1d0340" d="M290 158l34 14v104l-34 8z"/><path fill="#57268f" d="M120 158h170l34 14H146z"/><path fill="none" stroke="#1d0340" stroke-width="8" d="M134 184h142v86H134zM134 184l142 86"/>
+    <path stroke="#1d0340" stroke-width="7" d="M318 62v38M318 200v38M230 150h38M368 150h38"/><circle cx="318" cy="150" r="5" fill="#ff5b4d"/>
+  </svg><div><h3>Valorant</h3><p>Definitiv.</p></div><mark hidden>Zocke ich gerade</mark></article>
+  <article data-spiel="roblox"><svg viewBox="0 0 600 340" aria-hidden="true">
+    <path fill="#8f97ff" d="M0 0h600v340H0z"/><circle cx="488" cy="78" r="38" fill="#f1f2ff"/><path fill="#aeb4ff" d="M60 92h110v26H60zM96 66h52v26H96zM400 150h120v24H400z"/>
+    <path fill="#6d74ff" d="M0 250h110v-40h90v40h220v-60h90v60h90v90H0z"/><path fill="#4a43f0" d="M0 282h600v58H0z"/>
+    <path fill="#4a43f0" d="M212 262l44 25-44 25-44-25z"/><path fill="#2a25c4" d="M168 287l44 25v50l-44-25z"/><path fill="#1b16a8" d="M256 287l-44 25v50l44-25z"/><path fill="#ffffff" d="M388 262l44 25-44 25-44-25z"/><path fill="#dfe2ff" d="M344 287l44 25v50l-44-25z"/><path fill="#b9bdff" d="M432 287l-44 25v50l44-25z"/><path fill="#ff8a7f" d="M300 262l44 25-44 25-44-25z"/><path fill="#ff5b4d" d="M256 287l44 25v50l-44-25z"/><path fill="#c93a35" d="M344 287l-44 25v50l44-25z"/><path fill="#ffffff" d="M256 287l44 25-44 25-44-25z"/><path fill="#dfe2ff" d="M212 312l44 25v50l-44-25z"/><path fill="#b9bdff" d="M300 312l-44 25v50l44-25z"/><path fill="#4a43f0" d="M344 287l44 25-44 25-44-25z"/><path fill="#2a25c4" d="M300 312l44 25v50l-44-25z"/><path fill="#1b16a8" d="M388 312l-44 25v50l44-25z"/><path fill="#ffffff" d="M300 212l44 25-44 25-44-25z"/><path fill="#dfe2ff" d="M256 237l44 25v50l-44-25z"/><path fill="#b9bdff" d="M344 237l-44 25v50l44-25z"/><path fill="#ff8a7f" d="M300 162l44 25-44 25-44-25z"/><path fill="#ff5b4d" d="M256 187l44 25v50l-44-25z"/><path fill="#c93a35" d="M344 187l-44 25v50l44-25z"/>
+    <g transform="translate(150 -36) scale(.25)"><g transform="translate(0 380)"><path fill="url(#k)" d="M452 508C436 470 474 452 486 420 500 372 548 350 602 350S704 374 716 420C727 454 764 470 748 508 744 516 456 516 452 508Z"/><path fill="none" stroke="#070540" stroke-width="20" d="M491 424C490 300 712 300 711 424"/><rect x="462" y="388" width="50" height="84" rx="24" fill="#ff5b4d"/><rect x="690" y="388" width="50" height="84" rx="24" fill="#c93a35"/><g fill="none" stroke="#0a0748" stroke-width="13" stroke-linecap="round"><path d="M538 432h42M624 432h42M584 474q16-13 32 0"/></g></g></g>
+  </svg><div><h3>Roblox</h3><p>Leider.</p></div><mark hidden>Zocke ich gerade</mark></article>
+</div></div></section>
 
 <style>
 .erf{background:var(--bg);padding-block:clamp(48px,7vw,96px)}
@@ -373,6 +403,7 @@ self.zeigStatus=d=>{
   $('play').classList.toggle('hoert',!!lied);$('rp').hidden=!lied;
   if(lied){const k=(lied.artist||'').split('; ').join(', ');$('r1').textContent=lied.song;$('r2').textContent=k;$('s1').textContent=kurz(lied.song,18);$('s2').textContent=kurz(k,25);balken()}
   const st=d.discord_status,l=$('live'),spiel=st!=='offline'&&(d.activities||[]).find(a=>a.type===0&&!KEINSPIEL.test(a.name));
+  document.querySelectorAll('[data-spiel]').forEach(a=>a.querySelector('mark').hidden=!(spiel&&spiel.name.toLowerCase().includes(a.dataset.spiel)));
   const text=spiel?'zockt gerade '+spiel.name+(spiel.timestamps?.start?' seit '+dauer(spiel.timestamps.start):''):{online:'ist online',idle:'ist kurz AFK',dnd:'will nicht gestört werden'}[st]||'schläft gerade';
   l.hidden=false;l.dataset.live=st;l.textContent=text;
   $('play').classList.toggle('wach',!!spiel||st==='online'||st==='dnd');
